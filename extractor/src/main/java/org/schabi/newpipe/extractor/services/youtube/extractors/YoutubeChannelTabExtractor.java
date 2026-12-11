@@ -68,6 +68,10 @@ public class YoutubeChannelTabExtractor extends ChannelTabExtractor {
                 return "EghyZWxlYXNlc_IGBQoDsgEA";
             case ChannelTabs.PLAYLISTS:
                 return "EglwbGF5bGlzdHPyBgQKAkIA";
+            case ChannelTabs.COURSES:
+                return "Egdjb3Vyc2Vz8gYFCgPCAQA%3D";
+            case ChannelTabs.PODCASTS:
+                return "Eghwb2RjYXN0c_IGBQoDugEA";
             default:
                 throw new ParsingException("Unsupported channel tab: " + name);
         }
@@ -393,13 +397,9 @@ public class YoutubeChannelTabExtractor extends ChannelTabExtractor {
                                           @Nullable final String channelUrl) {
         collector.commit(
                 new YoutubeStreamInfoItemLockupExtractor(lockupViewModel, timeAgoParser) {
-                    /**
-                     * Channel tabs use a 1-row metadata format [views, date]
-                     * instead of 2 rows [author][views, date].
-                     */
                     @Override
-                    protected int getInfoMetadataRowIndex() {
-                        return 0;
+                    protected boolean isChannelOrCoursePlaylistLockupItem() {
+                        return true;
                     }
 
                     @Nonnull
